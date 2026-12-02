@@ -35,4 +35,3 @@ export const SCENES: SceneDef[] = [
   { id: "cli",   name: "Pro move — gh CLI",            from: T.cli,   duration: span(T.cli, T.cta) },
   { id: "cta",   name: "CTA — Save & follow",          from: T.cta,   duration: span(T.cta, T.end) },
 ];
-[exit code: 0]

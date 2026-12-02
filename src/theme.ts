@@ -85,4 +85,3 @@ export const BRAND = {
   kicker: "GitHub tips the pros use",
   handle: "@devbyte",
 } as const;
-[exit code: 0]

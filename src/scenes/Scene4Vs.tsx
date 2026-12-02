@@ -140,4 +140,3 @@ export const Scene4Vs: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]

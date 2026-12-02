@@ -59,4 +59,3 @@ export const GithubHacks: React.FC = () => {
     </AbsoluteFill>
   );
 };
-[exit code: 0]

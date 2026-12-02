@@ -707,4 +707,3 @@ if __name__ == "__main__":
         sys.exit(main())
     except KeyboardInterrupt:
         fail("Interrupted by user.", code=130)
-[exit code: 0]

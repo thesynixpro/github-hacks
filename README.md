@@ -88,4 +88,3 @@ verifies the MP4 with `ffprobe` and copies it to `/kaggle/working/`.
   at that scene's start.
 - Fonts: Space Grotesk (display) + JetBrains Mono (code), both OFL, fetched from
   `google/fonts` so no binary blobs live in this repo.
-[exit code: 0]

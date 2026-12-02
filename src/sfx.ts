@@ -76,4 +76,3 @@ export const SfxLayer: React.FC = () => (
 export const MusicBed: React.FC = () => (
   <Audio src={staticFile("audio/sfx/music-bed.wav")} volume={0.16} loop />
 );
-[exit code: 0]

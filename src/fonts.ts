@@ -58,4 +58,3 @@ export const FontLoader: React.FC = () => {
 
   return null;
 };
-[exit code: 0]

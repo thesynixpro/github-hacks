@@ -272,4 +272,3 @@ export const Camera: React.FC<{
   const y = interpolate(frame - delay, [0, durationFrames], [0, panY], { easing: theme.ease.inOut, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <div style={{ width: "100%", height: "100%", transform: `scale(${z}) translate(${x}px, ${y}px)`, ...style }}>{children}</div>;
 };
-[exit code: 0]

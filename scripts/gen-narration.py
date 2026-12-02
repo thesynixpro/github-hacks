@@ -278,4 +278,3 @@ if __name__ == "__main__":
         sys.exit(main())
     except KeyboardInterrupt:
         fail("interrupted", 130)
-[exit code: 0]

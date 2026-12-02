@@ -183,4 +183,3 @@ export const Sweep: React.FC<{ from?: number; duration?: number }> = ({ from = 0
     </AbsoluteFill>
   );
 };
-[exit code: 0]

@@ -79,4 +79,3 @@ export const Scene1Hook: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]

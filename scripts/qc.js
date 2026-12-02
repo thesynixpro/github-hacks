@@ -126,4 +126,3 @@ ok("no emoji-as-icons found");
 
 console.log(failures ? `\n${failures} check(s) failed\n` : "\nall checks passed\n");
 process.exit(failures ? 1 : 0);
-[exit code: 0]

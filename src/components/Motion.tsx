@@ -136,4 +136,3 @@ export const SceneExit: React.FC<{ durationInFrames: number; len?: number; child
   const style = useExit(durationInFrames, len);
   return <AbsoluteFill style={style as React.CSSProperties}>{children}</AbsoluteFill>;
 };
-[exit code: 0]

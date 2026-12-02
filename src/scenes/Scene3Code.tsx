@@ -214,4 +214,3 @@ export const Scene3Code: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]

@@ -100,4 +100,3 @@ export const Scene6Cta: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]

@@ -9,4 +9,3 @@ Config.setConcurrency(2);
 // No WebGL/GPU needed: every effect is pure CSS. swangle (software) is the most
 // portable renderer across CPU-only CI such as Kaggle kernels.
 Config.setChromiumOpenGlRenderer("swangle");
-[exit code: 0]

@@ -134,4 +134,3 @@ export const Scene2Stars: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]

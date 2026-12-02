@@ -280,4 +280,3 @@ function main() {
 }
 
 main();
-[exit code: 0]

@@ -42,4 +42,3 @@ fetch "$OFL_SPACE" "$DEST/OFL-SpaceGrotesk.txt"
 fetch "$OFL_MONO"  "$DEST/OFL-JetBrainsMono.txt"
 
 printf '  OK    fonts ready in public/fonts\n'
-[exit code: 0]

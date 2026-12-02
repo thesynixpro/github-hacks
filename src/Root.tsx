@@ -17,4 +17,3 @@ export const RemotionRoot: React.FC = () => {
     />
   );
 };
-[exit code: 0]

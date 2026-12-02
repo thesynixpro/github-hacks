@@ -136,4 +136,3 @@ export const Scene5Cli: React.FC = () => {
     </SceneExit>
   );
 };
-[exit code: 0]
