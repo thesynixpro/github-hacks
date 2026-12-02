@@ -6,6 +6,7 @@ import { SCENES } from "./timeline";
 import { MusicBed, SfxLayer } from "./sfx";
 import { Grade, Grain, Vignette } from "./components/Background";
 import { FontLoader, fontCss } from "./fonts";
+import { theme } from "./theme";
 
 import { Scene1Hook } from "./scenes/Scene1Hook";
 import { Scene2Stars } from "./scenes/Scene2Stars";
@@ -26,7 +27,7 @@ const SCENE_COMPONENTS: Record<string, React.FC> = {
 
 export const GithubHacks: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: "#05080C" }}>
+    <AbsoluteFill style={{ backgroundColor: theme.colors.deepest }}>
       {/* Self-hosted @font-face rules (relative URLs -> public dir) */}
       <style>{fontCss}</style>
 

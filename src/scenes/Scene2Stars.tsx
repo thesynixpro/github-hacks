@@ -18,9 +18,9 @@ const TYPE_START = 58;
 const CPS = 1.15;
 
 const RESULTS = [
-  { name: "facebook/react", desc: "The library for web and native UIs", stars: "43.2k", lang: "JavaScript", color: "#F1E05A" },
-  { name: "vercel/next.js", desc: "The React framework for production", stars: "26.8k", lang: "JavaScript", color: "#F1E05A" },
-  { name: "pnpm/pnpm", desc: "Fast, disk space efficient package manager", stars: "18.4k", lang: "TypeScript", color: "#3178C6" },
+  { name: "facebook/react", desc: "The library for web and native UIs", stars: "43.2k", lang: "JavaScript", color: theme.colors.langJs },
+  { name: "vercel/next.js", desc: "The React framework for production", stars: "26.8k", lang: "JavaScript", color: theme.colors.langJs },
+  { name: "pnpm/pnpm", desc: "Fast, disk space efficient package manager", stars: "18.4k", lang: "TypeScript", color: theme.colors.langTs },
 ];
 
 const ResultRow: React.FC<{ item: typeof RESULTS[number]; delay: number }> = ({ item, delay }) => {

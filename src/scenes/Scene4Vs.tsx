@@ -3,7 +3,7 @@
 // the commit that introduced it. Time travel, then "Copy" the modern version.
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { theme } from "../theme";
+import { theme, RGB, tint } from "../theme";
 import { BgMesh, Particles, Sweep } from "../components/Background";
 import { Chip, Cursor, Icon, Toast } from "../components/Ui";
 import { Entrance, SceneExit, WordReveal } from "../components/Motion";
@@ -72,7 +72,7 @@ export const Scene4Vs: React.FC = () => {
               <div style={{ padding: "18px 4px 22px 8px" }}>
                 {LINES.map((l) => {
                   const isBad = l.kind === "bad";
-                  const bg = isBad ? `rgba(248,81,73,${0.06 + hover * 0.16})` : "transparent";
+                  const bg = isBad ? tint(RGB.danger, 0.06 + hover * 0.16) : "transparent";
                   const edge = isBad ? (frame >= HOVER ? theme.colors.danger : "transparent") : "transparent";
                   return (
                     <div
@@ -110,8 +110,8 @@ export const Scene4Vs: React.FC = () => {
               gap: 18,
               padding: "20px 24px",
               borderRadius: 20,
-              background: "rgba(63,185,80,0.08)",
-              border: `1px solid rgba(86,211,100,0.4)`,
+              background: tint(RGB.primary, 0.08),
+              border: `1px solid ${tint(RGB.primarySoft, 0.4)}`,
               boxShadow: `0 0 50px -16px ${theme.colors.glow}`,
             }}
           >

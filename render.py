@@ -561,6 +561,9 @@ def make_check_frames(cfg: dict, comp_id: str, browser: "str | None") -> None:
         made = sorted(CHECK_DIR.glob("*.png"))
         if made:
             ok(f"{len(made)} frames -> {CHECK_DIR.relative_to(ROOT)}")
+            sheets = contact_sheets(made, CHECK_DIR)
+            if sheets:
+                ok(f"{len(sheets)} contact sheet(s) for visual QC")
             return
     # fall back to exact-frame stills through Remotion
     for f in frames:
@@ -572,6 +575,27 @@ def make_check_frames(cfg: dict, comp_id: str, browser: "str | None") -> None:
         run_capture(cmd)
     made = sorted(CHECK_DIR.glob("*.png"))
     ok(f"{len(made)} stills -> {CHECK_DIR.relative_to(ROOT)}")
+    contact_sheets(made, CHECK_DIR)
+
+
+def contact_sheets(frames: list, out_dir: Path) -> list:
+    """Tile the check frames into 2-up sheets: far fewer files to inspect."""
+    ffmpeg = which("ffmpeg")
+    if not ffmpeg or len(frames) < 2:
+        return []
+    sheets = []
+    for i in range(0, len(frames), 2):
+        chunk = frames[i:i + 2]
+        if len(chunk) < 2:
+            break
+        out = out_dir / f"sheet_{i // 2 + 1}.png"
+        cmd = [ffmpeg, "-v", "error"]
+        for f in chunk:
+            cmd += ["-i", f]
+        cmd += ["-filter_complex", "hstack=inputs=2,scale=1080:-1", "-y", out]
+        if run_capture(cmd)[0] == 0 and out.exists():
+            sheets.append(out)
+    return sheets
 
 
 def publish(out_path: Path, cfg: dict) -> None:
@@ -617,6 +641,20 @@ def publish(out_path: Path, cfg: dict) -> None:
         except Exception:  # noqa: BLE001
             pass
     ok("manifest written")
+
+    # Frames go into their own directory: Kaggle flags a working directory that
+    # holds both kernels and datasets, and /kaggle/working may arrive carrying
+    # dataset metadata files. A nested output/ dir keeps the subdir count at 1.
+    frames_dir = Path("/kaggle/working/output") / "checks"
+    made = sorted(CHECK_DIR.glob("*.png")) if CHECK_DIR.exists() else []
+    if made:
+        try:
+            frames_dir.mkdir(parents=True, exist_ok=True)
+            for f in made:
+                shutil.copyfile(f, frames_dir / f.name)
+            ok(f"{len(made)} check frames -> {frames_dir}")
+        except Exception as exc:  # noqa: BLE001
+            warn(f"could not copy check frames: {exc}")
 
 
 # ----------------------------------------------------------------------- main

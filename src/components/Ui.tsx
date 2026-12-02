@@ -2,7 +2,7 @@
 // glass surfaces, chips, buttons, search bars, cursor, toast.
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { theme, R } from "../theme";
+import { theme, R, RGB, tint } from "../theme";
 
 export type IconName =
   | "star" | "branch" | "eye" | "lock" | "key" | "search" | "bolt" | "code"
@@ -87,10 +87,10 @@ export const Chip: React.FC<{ children: React.ReactNode; tone?: "green" | "cyan"
   style,
 }) => {
   const map = {
-    green: { bg: "rgba(63,185,80,0.16)", bd: "rgba(86,211,100,0.5)", fg: theme.colors.primarySoft },
-    cyan: { bg: "rgba(34,211,238,0.14)", bd: "rgba(103,232,249,0.45)", fg: theme.colors.accentSoft },
-    amber: { bg: "rgba(227,179,65,0.14)", bd: "rgba(227,179,65,0.5)", fg: theme.colors.warn },
-    red: { bg: "rgba(248,81,73,0.14)", bd: "rgba(248,81,73,0.5)", fg: theme.colors.danger },
+    green: { bg: tint(RGB.primary, 0.16), bd: tint(RGB.primarySoft, 0.5), fg: theme.colors.primarySoft },
+    cyan: { bg: tint(RGB.accent, 0.14), bd: tint(RGB.accentSoft, 0.45), fg: theme.colors.accentSoft },
+    amber: { bg: tint(RGB.warn, 0.14), bd: tint(RGB.warn, 0.5), fg: theme.colors.warn },
+    red: { bg: tint(RGB.danger, 0.14), bd: tint(RGB.danger, 0.5), fg: theme.colors.danger },
     ghost: { bg: theme.colors.surface, bd: theme.colors.stroke, fg: theme.colors.textDim },
   }[tone];
   return (
@@ -143,7 +143,7 @@ export const Button: React.FC<{
         fontFamily: theme.fonts.body,
         fontSize: 24,
         fontWeight: 700,
-        color: tone === "primary" ? "#04140A" : theme.colors.text,
+        color: tone === "primary" ? theme.colors.inkOnPrimary : theme.colors.text,
         background:
           tone === "primary"
             ? `linear-gradient(140deg, ${theme.colors.primarySoft}, ${theme.colors.primary})`
@@ -237,7 +237,7 @@ export const Toast: React.FC<{ text: string; at: number; style?: React.CSSProper
         padding: "18px 30px",
         borderRadius: 999,
         background: `linear-gradient(140deg, ${theme.colors.primary}, ${theme.colors.primaryDeep})`,
-        color: "#04140A",
+        color: theme.colors.inkOnPrimary,
         fontFamily: theme.fonts.body,
         fontSize: 24,
         fontWeight: 700,
@@ -248,7 +248,7 @@ export const Toast: React.FC<{ text: string; at: number; style?: React.CSSProper
       }}
     >
       <span style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(4,20,10,0.18)", display: "grid", placeItems: "center" }}>
-        <Icon name="check" size={22} color="#04140A" stroke={2.6} />
+        <Icon name="check" size={22} color={theme.colors.inkOnPrimary} stroke={2.6} />
       </span>
       {text}
     </div>

@@ -27,6 +27,13 @@ export const theme = {
     textDim: "rgba(245, 247, 250, 0.62)",
     textFaint: "rgba(245, 247, 250, 0.34)",
     ink: "#0A0E14",
+    deepest: "#05080C",      // page floor, below bg
+    inkOnPrimary: "#04140A", // type sitting on the hero green
+    codeText: "rgba(245,247,250,0.86)", // plain source text in code panes
+
+    // Language dots (GitHub's own language colors).
+    langJs: "#F1E05A",
+    langTs: "#3178C6",
 
     glow: "rgba(63, 185, 80, 0.45)",
     glowCyan: "rgba(34, 211, 238, 0.35)",
@@ -58,6 +65,19 @@ export const R = {
   rLg: 34,
   rSm: 16,
 } as const;
+
+/** Channel triplets for the palette, so translucent tints stay theme-driven. */
+export const RGB = {
+  primary: "63,185,80",
+  primarySoft: "86,211,100",
+  accent: "34,211,238",
+  accentSoft: "103,232,249",
+  warn: "227,179,65",
+  danger: "248,81,73",
+} as const;
+
+/** rgba() built from a palette triplet + alpha (never a literal color). */
+export const tint = (rgb: string, alpha: number) => `rgba(${rgb},${alpha})`;
 
 export const BRAND = {
   channel: "DevByte",

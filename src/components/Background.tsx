@@ -11,7 +11,7 @@ export const BgMesh: React.FC = () => {
   const d2 = Math.cos(frame / 110) * 70;
   const d3 = Math.sin(frame / 140) * 50;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(130% 120% at 50% 0%, ${theme.colors.bgAlt} 0%, ${theme.colors.bg} 55%, #05080C 100%)` }}>
+    <AbsoluteFill style={{ background: `radial-gradient(130% 120% at 50% 0%, ${theme.colors.bgAlt} 0%, ${theme.colors.bg} 55%, ${theme.colors.deepest} 100%)` }}>
       {/* hero green glow — top */}
       <div
         style={{
@@ -119,15 +119,17 @@ export const Particles: React.FC<{ count?: number; seed?: number; color?: string
     const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453;
     return x - Math.floor(x);
   };
+  const span = height + 120;
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity }}>
       {Array.from({ length: count }).map((_, i) => {
         const bx = rnd(i) * width;
-        const by = rnd(i + 99) * height;
+        const by = rnd(i + 99) * span;
         const speed = 0.25 + rnd(i + 7) * 0.6;
         const size = 2 + rnd(i + 31) * 4;
-        const y = (by - frame * speed * 0.6) % (height + 60);
-        const wrapY = y < -30 ? y + height + 60 : y;
+        // True modulo: stays positive as the frame counter grows, so a particle
+        // can never drift permanently off-screen (JS % keeps the sign).
+        const drift = (((by - frame * speed * 0.6) % span) + span) % span;
         const x = bx + Math.sin((frame + i * 40) / 70) * 22;
         const tw = 0.35 + 0.55 * Math.abs(Math.sin((frame + i * 25) / 40));
         return (
@@ -136,7 +138,7 @@ export const Particles: React.FC<{ count?: number; seed?: number; color?: string
             style={{
               position: "absolute",
               left: x,
-              top: wrapY,
+              top: drift - 60,
               width: size,
               height: size,
               borderRadius: "50%",

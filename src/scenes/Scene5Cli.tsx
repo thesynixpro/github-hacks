@@ -2,7 +2,7 @@
 // Open a terminal, type `gh repo clone`, watch it stream, land in the folder.
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { theme } from "../theme";
+import { theme, RGB, tint } from "../theme";
 import { BgMesh, Particles, Sweep } from "../components/Background";
 import { Chip, Icon } from "../components/Ui";
 import { Entrance, SceneExit, WordReveal } from "../components/Motion";
@@ -26,6 +26,7 @@ export const Scene5Cli: React.FC = () => {
   const promptOn = spring({ frame: frame - 30, fps: 30, config: theme.spring.snappy });
   const done = spring({ frame: frame - 222, fps: 30, config: theme.spring.bouncy });
   const caret = Math.floor(frame / 14) % 2 === 0;
+  const showCaret = typed < COMMAND.length && caret;
 
   return (
     <SceneExit durationInFrames={durationInFrames}>
@@ -70,12 +71,14 @@ export const Scene5Cli: React.FC = () => {
               {/* terminal body */}
               <div style={{ padding: "26px 28px", minHeight: 330, display: "flex", flexDirection: "column", gap: 14 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: promptOn, transform: `translateX(${interpolate(promptOn, [0, 1], [-16, 0])}px)` }}>
-                  <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.primarySoft }}>➜</span>
+                  <Icon name="chevronRight" size={26} color={theme.colors.primarySoft} stroke={2.6} />
                   <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.accentSoft }}>~/projects</span>
                   <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.textDim }}>$</span>
                   <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.text }}>
                     {COMMAND.slice(0, typed)}
-                    {typed < COMMAND.length && caret ? <span style={{ background: theme.colors.primarySoft, width: 14, display: "inline-block", height: 28, transform: "translateY(4px)" }} /> : null}
+                    {showCaret && (
+                      <span style={{ background: theme.colors.primarySoft, width: 14, display: "inline-block", height: 28, transform: "translateY(4px)" }} />
+                    )}
                   </span>
                 </div>
 
@@ -113,8 +116,8 @@ export const Scene5Cli: React.FC = () => {
                     marginTop: 6,
                     padding: "14px 18px",
                     borderRadius: 14,
-                    background: "rgba(63,185,80,0.12)",
-                    border: `1px solid rgba(86,211,100,0.4)`,
+                    background: tint(RGB.primary, 0.12),
+                    border: `1px solid ${tint(RGB.primarySoft, 0.4)}`,
                   }}
                 >
                   <span style={{ width: 34, height: 34, borderRadius: "50%", display: "grid", placeItems: "center", background: theme.colors.primary, color: theme.colors.ink }}>

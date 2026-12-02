@@ -2,7 +2,7 @@
 // Press "." on any repo -> it becomes a full VS Code-style IDE (github.dev).
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { theme } from "../theme";
+import { theme, RGB, tint } from "../theme";
 import { BgMesh, Particles, Sweep } from "../components/Background";
 import { Chip, Glass, Icon } from "../components/Ui";
 import { Entrance, SceneExit, WordReveal } from "../components/Motion";
@@ -24,7 +24,7 @@ const CODE_COLORS = {
   fn: theme.colors.accentSoft,
   jsx: theme.colors.primarySoft,
   str: theme.colors.warn,
-  plain: "rgba(245,247,250,0.86)",
+  plain: theme.colors.codeText,
 };
 
 const CodeLine: React.FC<{ parts: string[]; delay: number; highlightAt?: number }> = ({ parts, delay, highlightAt }) => {
@@ -46,7 +46,7 @@ const CodeLine: React.FC<{ parts: string[]; delay: number; highlightAt?: number 
         gap: 0,
         opacity: p,
         transform: `translateX(${interpolate(p, [0, 1], [-18, 0])}px)`,
-        background: hl > 0 ? `rgba(63,185,80,${0.12 * hl})` : "transparent",
+        background: hl > 0 ? tint(RGB.primary, 0.12 * hl) : "transparent",
         borderLeft: `3px solid ${hl > 0.4 ? theme.colors.primary : "transparent"}`,
         paddingLeft: 14,
         marginLeft: -17,
@@ -159,7 +159,10 @@ export const Scene3Code: React.FC = () => {
               <span style={{ marginLeft: 12, fontFamily: theme.fonts.mono, fontSize: 20, color: theme.colors.textDim }}>
                 facebook / react &middot; github.dev
               </span>
-              <span style={{ marginLeft: "auto", fontFamily: theme.fonts.mono, fontSize: 18, color: theme.colors.primarySoft }}>● live</span>
+              <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 8, fontFamily: theme.fonts.mono, fontSize: 18, color: theme.colors.primarySoft }}>
+                <span style={{ width: 10, height: 10, borderRadius: "50%", background: theme.colors.primarySoft }} />
+                live
+              </span>
             </div>
 
             <div style={{ display: "flex", background: "rgba(10,14,20,0.98)" }}>
@@ -182,7 +185,7 @@ export const Scene3Code: React.FC = () => {
                         padding: "7px 10px",
                         borderRadius: 8,
                         marginLeft: f === "Hero.tsx" || f === "useRepo.ts" || f === "index.css" ? 14 : 0,
-                        background: active ? "rgba(63,185,80,0.14)" : "transparent",
+                        background: active ? tint(RGB.primary, 0.14) : "transparent",
                         color: active ? theme.colors.primarySoft : isDir ? theme.colors.text : theme.colors.textDim,
                         fontFamily: theme.fonts.mono,
                         fontSize: 19,
