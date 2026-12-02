@@ -1,0 +1,31 @@
+{
+  "name": "github-hacks-short",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Hacks - YouTube Shorts motion-graphics explainer (1080x1920 @ 30fps, male English VO)",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts GithubHacks output/github-hacks.mp4 --codec h264 --audio-codec aac --crf 16 --image-format png --gl swangle",
+    "render:py": "python3 render.py",
+    "still": "remotion still src/index.ts GithubHacks output/still.png --frame 60 --overwrite",
+    "comps": "remotion compositions src/index.ts",
+    "sfx": "node scripts/gen-sfx.js",
+    "voiceover": "python3 scripts/gen-narration.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+[exit code: 0]

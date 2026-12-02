@@ -1,0 +1,77 @@
+{
+  "project": "github-hacks",
+  "title": "3 GitHub Hacks You're Not Using",
+  "language": "en",
+  "platform": "youtube-shorts",
+  "compositionId": "GithubHacks",
+  "entry": "src/index.ts",
+  "output": "output/github-hacks.mp4",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 1800,
+    "durationSeconds": 60,
+    "codec": "h264",
+    "audioCodec": "aac",
+    "crf": 16,
+    "aspectRatio": "9:16",
+    "renderer": "swangle"
+  },
+  "audio": {
+    "voiceover": "public/audio/narration.mp3",
+    "voiceoverVolume": 1.0,
+    "music": "public/audio/sfx/music-bed.wav",
+    "musicVolume": 0.16,
+    "sfxDir": "public/audio/sfx",
+    "source": "AI-generated male English voice-over, one line per scene",
+    "ttsProvider": "Microsoft Edge neural TTS (edge-tts / Azure engine)",
+    "voice": "en-US-GuyNeural (Male, English - United States)",
+    "generator": "scripts/gen-narration.py",
+    "sfxGenerator": "scripts/gen-sfx.js",
+    "durationSeconds": 60
+  },
+  "fonts": {
+    "display": "public/fonts/SpaceGrotesk.ttf",
+    "mono": "public/fonts/JetBrainsMono.ttf"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "Hook — 3 hacks, 60 seconds",
+      "from": 0,
+      "durationInFrames": 150
+    },
+    {
+      "id": "stars",
+      "name": "Hack 1 — Search qualifiers",
+      "from": 150,
+      "durationInFrames": 360
+    },
+    {
+      "id": "code",
+      "name": "Hack 2 — Press . for an IDE",
+      "from": 510,
+      "durationInFrames": 360
+    },
+    {
+      "id": "vs",
+      "name": "Hack 3 — Blame & copy code",
+      "from": 870,
+      "durationInFrames": 360
+    },
+    {
+      "id": "cli",
+      "name": "Pro move — gh CLI clone",
+      "from": 1230,
+      "durationInFrames": 360
+    },
+    {
+      "id": "cta",
+      "name": "CTA — Save & follow",
+      "from": 1590,
+      "durationInFrames": 210
+    }
+  ]
+}
+[exit code: 0]

@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.npm/
+.pnpm-store/
+
+# build output & render artifacts
+output/
+work/
+*.mp4
+*.webm
+*.mov
+out/
+
+# generated audio (rebuilt in the kernel, never committed)
+public/audio/narration.mp3
+public/audio/sfx/*.wav
+public/audio/sfx/*.mp3
+narration-timeline.json
+
+# generated fonts (binary OFL files, fetched by scripts/fetch-fonts.sh)
+public/fonts/*.ttf
+public/fonts/*.woff2
+public/fonts/OFL-*.txt
+
+# edgetts / tts caches
+.tts-cache/
+__pycache__/
+*.pyc
+
+# os / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# kaggle kernel working dirs, if a copy leaks in
+kaggle/
+checks/
+[exit code: 0]
