@@ -8,15 +8,16 @@ Linux machine with Python 3 (Kaggle kernel, Colab, CI box).
     python3 render.py --crf 14         # higher quality
     python3 render.py --verify-only    # only probe the existing mp4
 
-Pipeline (8 steps):
+Pipeline (9 steps):
   1. Node.js >= 18 + npm          (NodeSource, then apt, then the tarball)
   2. npm install                  (project-local)
-  3. Fonts                       `bash scripts/fetch-fonts.sh` -> 2 TTFs
-  4. SFX kit                     `node scripts/gen-sfx.js`    -> 9 WAVs
-  5. Male English voice-over     `python3 scripts/gen-narration.py` (edge-tts)
-  6. Composition + Chromium       `npx remotion browser ensure`
-  7. Render                       h264/aac, swangle, check frames
-  8. Verify + publish             ffprobe, QC gate, copy to /kaggle/working
+  3. Chromium for Remotion        `npx remotion browser ensure`
+  4. Preflight                    `tsc --noEmit` + bundle the entry point
+  5. Fonts                       `bash scripts/fetch-fonts.sh` -> 2 TTFs
+  6. SFX kit                     `node scripts/gen-sfx.js`    -> 9 WAVs
+  7. Male English voice-over     `python3 scripts/gen-narration.py` (edge-tts)
+  8. Render                       h264/aac, swangle, check frames
+  9. Verify + publish             ffprobe, QC gate, copy to /kaggle/working
 
 The narration is a MALE English neural voice (en-US-GuyNeural). One spoken line
 per 10 s scene, so the audio is frame-synced to the visuals by construction.
@@ -164,7 +165,7 @@ def _npx() -> str:
 
 
 def ensure_node(skip_install: bool = False) -> None:
-    banner("STEP 1/8 — Node.js and npm")
+    banner("STEP 1/9 — Node.js and npm")
 
     node = which("node")
     if node:
@@ -242,7 +243,7 @@ def _install_node() -> bool:
 
 
 def npm_install(skip: bool = False) -> None:
-    banner("STEP 2/8 — Project dependencies")
+    banner("STEP 2/9 — Project dependencies")
 
     if skip and NODE_MODULES.exists():
         ok("--skip-install given; reusing node_modules.")
@@ -276,7 +277,7 @@ def npm_install(skip: bool = False) -> None:
 
 def make_fonts() -> None:
     """The TTFs are binary and stay out of git, so fetch them on the runner."""
-    banner("STEP 3/8 — Fonts")
+    banner("STEP 3/9 — Fonts")
     script = ROOT / "scripts" / "fetch-fonts.sh"
     if not script.exists():
         fail(f"missing {script}")
@@ -296,8 +297,41 @@ def make_fonts() -> None:
         ok(f"{p.name} ({p.stat().st_size / 1024:.0f} KB)")
 
 
+def preflight(cfg: dict) -> None:
+    """Cheap static gate: a TS error or broken import must fail in seconds,
+    not after a 30-minute render."""
+    banner("STEP 4/9 — Preflight (typecheck + bundle)")
+
+    tsconfig = ROOT / "tsconfig.json"
+    if tsconfig.exists():
+        tsc = ROOT / "node_modules" / ".bin" / "tsc"
+        if tsc.exists():
+            info("tsc --noEmit")
+            rc, out = run_capture([tsc, "--noEmit"])
+            if rc != 0:
+                print(out[-4000:], flush=True)
+                fail("TypeScript errors — fix them before rendering.")
+            ok("typecheck clean")
+        else:
+            warn("local tsc not found — skipping typecheck.")
+
+    # Bundling evaluates every imported module, so this catches a bad JSX tree,
+    # a missing export, or an import cycle without starting a render.
+    entry = cfg.get("entry", "src/index.ts")
+    info("remotion compositions (bundles the entry point)")
+    rc, out = run_capture([_npx(), "remotion", "compositions", entry])
+    if rc != 0:
+        print(out[-6000:], flush=True)
+        fail("The composition bundle failed — see the error above.")
+    comp_id = cfg.get("compositionId")
+    if comp_id and comp_id not in out:
+        print(out[-2000:], flush=True)
+        fail(f"composition '{comp_id}' is not registered in {entry}.")
+    ok(f"bundle OK — composition '{comp_id}' is registered")
+
+
 def make_sfx() -> None:
-    banner("STEP 4/8 — Synthesizing the SFX kit")
+    banner("STEP 5/9 — Synthesizing the SFX kit")
     script = ROOT / "scripts" / "gen-sfx.js"
     if not script.exists():
         fail(f"missing {script}")
@@ -314,7 +348,7 @@ def make_sfx() -> None:
 
 
 def make_narration(cfg: dict) -> None:
-    banner("STEP 5/8 — Male English voice-over")
+    banner("STEP 6/9 — Male English voice-over")
     audio = cfg.get("audio", {}) or {}
     voice = audio.get("voice", "en-US-GuyNeural").split(" (")[0].strip()
     script = ROOT / "scripts" / "gen-narration.py"
@@ -357,7 +391,6 @@ def load_config() -> dict:
 
 
 def locate_composition(cfg: dict) -> str:
-    banner("STEP 6/8 — Composition + Chromium")
     comp_id = cfg.get("compositionId")
     entry = cfg.get("entry", "src/index.ts")
     if not (ROOT / entry).exists():
@@ -448,7 +481,7 @@ def _stream(data: "dict | None", kind: str) -> "dict | None":
 
 def render(cfg: dict, comp_id: str, browser: "str | None", crf: int,
            concurrency: "int | None") -> Path:
-    banner("STEP 7/8 — Rendering")
+    banner("STEP 8/9 — Rendering")
 
     entry = cfg.get("entry", "src/index.ts")
     out_path = ROOT / cfg.get("output", "output/github-hacks.mp4")
@@ -484,7 +517,7 @@ def render(cfg: dict, comp_id: str, browser: "str | None", crf: int,
 
 
 def verify(out_path: Path, cfg: dict) -> None:
-    banner("STEP 8/8 — Verify")
+    banner("STEP 9/9 — Verify")
 
     if not out_path.exists():
         fail(f"Expected output missing: {out_path}")
@@ -667,6 +700,8 @@ def main() -> int:
     parser.add_argument("--concurrency", type=int, default=None, help="render threads")
     parser.add_argument("--browser", default=None, help="path to Chromium")
     parser.add_argument("--verify-only", action="store_true", help="probe output only")
+    parser.add_argument("--fast", action="store_true",
+                        help="smoke test: render 90 frames to output/fast.mp4")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -683,11 +718,25 @@ def main() -> int:
 
     ensure_node(skip_install=args.skip_install)
     npm_install(skip=args.skip_install)
+    browser = args.browser or ensure_browser()
+    preflight(cfg)
     make_fonts()
     make_sfx()
     make_narration(cfg)
     comp_id = locate_composition(cfg)
-    browser = args.browser or ensure_browser()
+
+    if args.fast:
+        info("--fast: rendering only frames 0-89 as a pipeline smoke test")
+        smoke = ROOT / "output" / "fast.mp4"
+        cmd = [_npx(), "remotion", "render", cfg.get("entry", "src/index.ts"), comp_id, smoke,
+               "--frames", "0-89", "--codec", "h264", "--audio-codec", "aac",
+               "--crf", "28", "--image-format", "png", "--concurrency", "2", "--overwrite"]
+        if browser:
+            cmd += ["--browser-executable", browser]
+        if run_stream(cmd, env={"CHROME_GL": "swangle"}) != 0:
+            fail("smoke render failed.")
+        ok(f"smoke render OK — {smoke.stat().st_size / 1024:.0f} KB")
+        return 0
 
     out_path = render(cfg, comp_id, browser, args.crf, args.concurrency)
     verify(out_path, cfg)
