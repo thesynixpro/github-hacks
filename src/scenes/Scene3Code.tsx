@@ -144,7 +144,7 @@ export const Scene3Code: React.FC = () => {
             style={{
               width: 940,
               opacity: open,
-              transform: `translateY(${editorY}px) scale(${interpolate(open, [0, 1], [0.94, 1])})`,
+              transform: `translateY(${editorY}px) scale(${interpolate(open, [0, 1], [0.94, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
               boxShadow: `0 50px 110px -40px rgba(0,0,0,0.9), 0 0 ${80 * editorGlow}px -18px ${theme.colors.glow}`,
               borderRadius: 24,
               overflow: "hidden",
@@ -178,7 +178,7 @@ export const Scene3Code: React.FC = () => {
                       key={f}
                       style={{
                         opacity: ap,
-                        transform: `translateX(${interpolate(ap, [0, 1], [-14, 0])}px)`,
+                        transform: `translateX(${interpolate(ap, [0, 1], [-14, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
                         display: "flex",
                         alignItems: "center",
                         gap: 9,

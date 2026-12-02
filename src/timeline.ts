@@ -29,9 +29,9 @@ const span = (from: number, next: number) => next - from;
 
 export const SCENES: SceneDef[] = [
   { id: "hook",  name: "Hook — 3 hacks, 60 seconds", from: T.hook,  duration: span(T.hook, T.stars) },
-  { id: "stars", name: "Hack 1 — Blazing fast search", from: T.stars, duration: span(T.stars, T.code) },
-  { id: "code",  name: "Hack 2 — Jump into any code",  from: T.code,  duration: span(T.code, T.vs) },
-  { id: "vs",    name: "Hack 3 — Copy from any repo",  from: T.vs,    duration: span(T.vs, T.cli) },
-  { id: "cli",   name: "Pro move — gh CLI",            from: T.cli,   duration: span(T.cli, T.cta) },
+  { id: "stars", name: "Hack 1 — Search like a pro", from: T.stars, duration: span(T.stars, T.code) },
+  { id: "code",  name: "Hack 2 — Press . for the web IDE", from: T.code, duration: span(T.code, T.vs) },
+  { id: "vs",    name: "Hack 3 — Blame & time-travel", from: T.vs, duration: span(T.vs, T.cli) },
+  { id: "cli",   name: "Bonus — gh repo clone", from: T.cli, duration: span(T.cli, T.cta) },
   { id: "cta",   name: "CTA — Save & follow",          from: T.cta,   duration: span(T.cta, T.end) },
 ];

@@ -70,7 +70,7 @@ export const Scene5Cli: React.FC = () => {
 
               {/* terminal body */}
               <div style={{ padding: "26px 28px", minHeight: 330, display: "flex", flexDirection: "column", gap: 14 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: promptOn, transform: `translateX(${interpolate(promptOn, [0, 1], [-16, 0])}px)` }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: promptOn, transform: `translateX(${interpolate(promptOn, [0, 1], [-16, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` }}>
                   <Icon name="chevronRight" size={26} color={theme.colors.primarySoft} stroke={2.6} />
                   <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.accentSoft }}>~/projects</span>
                   <span style={{ fontFamily: theme.fonts.mono, fontSize: 26, color: theme.colors.textDim }}>$</span>
@@ -89,7 +89,7 @@ export const Scene5Cli: React.FC = () => {
                       key={i}
                       style={{
                         opacity: p,
-                        transform: `translateY(${interpolate(p, [0, 1], [12, 0])}px)`,
+                        transform: `translateY(${interpolate(p, [0, 1], [12, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
                         fontFamily: theme.fonts.mono,
                         fontSize: 21,
                         color: o.color,
@@ -109,7 +109,7 @@ export const Scene5Cli: React.FC = () => {
                 <div
                   style={{
                     opacity: done,
-                    transform: `translateY(${interpolate(done, [0, 1], [16, 0])}px)`,
+                    transform: `translateY(${interpolate(done, [0, 1], [16, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)`,
                     display: "flex",
                     alignItems: "center",
                     gap: 14,

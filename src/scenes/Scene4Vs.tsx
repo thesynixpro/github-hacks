@@ -103,7 +103,7 @@ export const Scene4Vs: React.FC = () => {
           <div
             style={{
               opacity: blame,
-              transform: `translateY(${interpolate(blame, [0, 1], [26, 0])}px) scale(${interpolate(blame, [0, 1], [0.97, 1])})`,
+              transform: `translateY(${interpolate(blame, [0, 1], [26, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px) scale(${interpolate(blame, [0, 1], [0.97, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`,
               width: 900,
               display: "flex",
               alignItems: "center",

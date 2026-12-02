@@ -21,7 +21,7 @@ const RecapItem: React.FC<{ item: typeof RECAP[number]; delay: number }> = ({ it
     <div
       style={{
         opacity: p,
-        transform: `translateY(${interpolate(p, [0, 1], [26, 0])}px) scale(${p * breathe})`,
+        transform: `translateY(${interpolate(p, [0, 1], [26, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px) scale(${p * breathe})`,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
