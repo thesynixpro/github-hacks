@@ -179,10 +179,11 @@ def assemble(files: list, out: Path) -> None:
     for _num, _id, _start, clip, _dur, _rate in files:
         cmd += ["-i", str(clip)]
 
-    parts, labels = [], ["0:a"]
+    parts, labels = [], ["[0:a]"]
     for i, (_n, _id, start, _c, _d, _r) in enumerate(files, start=1):
         parts.append(f"[{i}:a]adelay={start}:all=1[a{i}]")
         labels.append(f"[a{i}]")
+    # Every amix input must be a bracketed label: "[0:a][a1]...[aN]amix=...".
     filt = ";".join(parts) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0[out]"
 
     cmd += ["-filter_complex", filt, "-map", "[out]", "-t", f"{VIDEO_SECONDS}",
