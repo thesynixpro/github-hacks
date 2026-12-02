@@ -71,6 +71,8 @@ for (const { txt } of all) {
 }
 // SFX file names are built as `audio/sfx/${hit.file}` -> resolve from the map.
 if (!wanted.has("audio/sfx/music-bed.wav")) wanted.add("audio/sfx/music-bed.wav");
+// refs built from template literals (e.g. `audio/sfx/${hit.file}`) are resolved via the SFX map above.
+for (const rel of [...wanted]) if (rel.includes("${")) wanted.delete(rel);
 let missing = 0;
 for (const rel of wanted) {
   const p = path.join(PUBLIC, rel);
